@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>প্রিমিয়াম গ্ল্যাডিওলাস বাল্ব অফার - মাহমুদ ফ্লাওয়ার ট্রেডার্স</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root { --primary: #d63031; --secondary: #27ae60; --dark: #2d3436; --yellow: #f1c40f; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Hind Siliguri', sans-serif; scroll-behavior: smooth; }
+        body { background-color: #f1f2f6; color: var(--dark); line-height: 1.6; padding-top: 100px; padding-bottom: 90px; }
+
+        .container { width: 100%; max-width: 500px; margin: 0 auto; background: #fff; min-height: 100vh; position: relative; box-shadow: 0 0 15px rgba(0,0,0,0.1); }
+
+        header { background: #fff; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: fixed; top: 0; width: 100%; max-width: 500px; z-index: 1001; }
+        .logo-text { font-size: 20px; font-weight: 700; color: var(--primary); padding: 8px 0; }
+
+        .urgency-bar { background: #ff4757; color: #fff; padding: 10px; text-align: center; font-size: 14px; font-weight: 700; position: relative; overflow: hidden; }
+        .urgency-bar::after { content: ''; position: absolute; top: -50%; left: -60%; width: 20%; height: 200%; background: rgba(255, 255, 255, 0.4); transform: rotate(30deg); animation: shine 3s infinite; }
+        @keyframes shine { 0% { left: -60%; } 100% { left: 120%; } }
+
+        .intro-section { padding: 20px; text-align: center; }
+        .intro-section h1 { font-size: 22px; color: #b71c1c; line-height: 1.3; }
+
+        .gallery-wrapper { padding: 10px; }
+        .gallery-container { display: flex; overflow-x: auto; gap: 10px; scroll-snap-type: x mandatory; padding-bottom: 10px; scrollbar-width: none; }
+        .gallery-container::-webkit-scrollbar { display: none; }
+        .gallery-item { min-width: 85%; scroll-snap-align: center; }
+        .gallery-item img { width: 100%; border-radius: 10px; border: 2px solid #eee; aspect-ratio: 1/1; object-fit: cover; }
+
+        .price-section { padding: 15px; text-align: center; }
+        .price-card { background: linear-gradient(135deg, #d63031, #b71c1c); color: #fff; padding: 15px; border-radius: 15px; margin-bottom: 10px; }
+        .old-price { text-decoration: line-through; opacity: 0.9; }
+        .new-price { font-size: 32px; font-weight: 800; display: block; }
+
+        /* Updated Stock Counter & Button */
+        .stock-status { background: var(--yellow); padding: 10px; display: flex; justify-content: space-around; font-size: 15px; font-weight: bold; color: #000; border-radius: 8px; margin-bottom: 15px; }
+        .stock-status span { color: #d63031; font-size: 18px; }
+        
+        .order-now-btn { background: #ff4757; color: #fff; text-decoration: none; padding: 15px; border-radius: 50px; font-weight: 800; font-size: 18px; display: block; border: 2px solid #fff; box-shadow: 0 4px 15px rgba(0,0,0,0.2); animation: pulse 2s infinite; }
+
+        .feature-box { margin: 15px; padding: 20px; background: #fff9f9; border-radius: 12px; border: 1px solid #ffebeb; }
+        .feature-box h3 { color: var(--primary); margin-bottom: 12px; border-bottom: 2px solid var(--primary); display: inline-block; }
+        .feature-list { list-style: none; }
+        .feature-list li { margin-bottom: 8px; display: flex; align-items: center; gap: 10px; font-weight: 600; }
+        .feature-list li i { color: var(--secondary); }
+
+        .trust-badges { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 15px; }
+        .badge-item { background: #f8f9fa; padding: 10px; border-radius: 8px; font-size: 12px; text-align: center; border: 1px solid #eee; }
+        .badge-item i { color: var(--secondary); display: block; font-size: 18px; margin-bottom: 5px; }
+
+        .guide-section { margin: 15px; padding: 20px; background: #f0fff4; border-radius: 12px; border: 1px solid #c6f6d5; }
+        .guide-step { display: flex; gap: 15px; margin-bottom: 10px; align-items: center; }
+        .step-num { background: var(--secondary); color: #fff; width: 25px; height: 25px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: bold; }
+
+        .delivery-box { margin: 15px; padding: 15px; background: #e3f2fd; border-radius: 12px; display: flex; flex-wrap: wrap; gap: 10px; }
+        .delivery-item { font-size: 13px; font-weight: 600; flex: 1; min-width: 120px; }
+
+        .order-box { margin: 15px; padding: 20px; border: 2px solid var(--secondary); border-radius: 15px; background: #fafffb; }
+        .form-control { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px; }
+        .submit-btn { width: 100%; background: var(--secondary); color: #fff; padding: 16px; border: none; border-radius: 50px; font-size: 18px; font-weight: 700; cursor: pointer; }
+
+        .reviews-section { padding: 20px; }
+        .review-card { border-bottom: 1px solid #eee; padding: 15px 0; }
+        .review-img { width: 100%; border-radius: 8px; margin: 10px 0; }
+
+        footer { padding: 20px; text-align: center; background: #2d3436; color: #fff; font-size: 14px; }
+        .footer-cta { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 500px; background: #fff; padding: 12px; box-shadow: 0 -5px 15px rgba(0,0,0,0.1); z-index: 1000; display: flex; gap: 10px; }
+        .footer-btn { flex: 1; background: var(--primary); color: #fff; text-decoration: none; text-align: center; padding: 15px; border-radius: 50px; font-weight: 700; }
+        .wa-btn { flex: 1; background: #25D366; color: #fff; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 50px; font-weight: 700; }
+
+        #fake-order { position: fixed; bottom: 100px; left: 20px; background: rgba(0,0,0,0.85); color: #fff; padding: 10px 15px; border-radius: 30px; font-size: 12px; z-index: 2000; display: none; }
+        @keyframes pulse { 0% {transform: scale(1);} 50% {transform: scale(1.05);} 100% {transform: scale(1);} }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="logo-text">🌸 মাহমুদ ফ্লাওয়ার ট্রেডার্স</div>
+        <div class="urgency-bar">🔥 আজ স্টক আছে মাত্র ৪৭ প্যাকেট!</div>
+    </header>
+
+    <section class="intro-section">
+        <h1>গদখালীর অরিজিনাল মাদার গ্ল্যাডিওলাস বাল্ব দিয়ে সাজান আপনার বাগান!</h1>
+    </section>
+
+    <div class="gallery-wrapper">
+        <div class="gallery-container" id="productSlider">
+            <div class="gallery-item"><img src="https://i.ibb.co.com/Q3v91wDf/IMG-20260312-022043.webp"></div>
+            <div class="gallery-item"><img src="https://i.ibb.co.com/BFBHsBF/IMG-20260312-022120.webp"></div>
+            <div class="gallery-item"><img src="https://i.ibb.co.com/Xx1Pp9Tv/IMG-20260312-022143.webp"></div>
+        </div>
+    </div>
+
+    <div class="price-section">
+        <div class="price-card">
+            <span class="old-price">রেগুলার প্রাইজ: ১২০০৳</span>
+            <span class="new-price">অফার প্রাইজ: ৮৯৯৳</span>
+            <p>(১০ কালারের ৩৫ পিস প্রিমিয়াম বাল্ব)</p>
+        </div>
+        
+        <div class="stock-status">
+            <div>আজ বিক্রি হয়েছে: <span id="sold-count">24</span> প্যাকেট</div>
+            <div>বাকি আছে: <span id="stock-count">46</span> প্যাকেট</div>
+        </div>
+
+        <a href="#orderForm" class="order-now-btn">🌸 এখনই অর্ডার করুন (স্টক সীমিত)</a>
+    </div>
+
+    <section class="feature-box">
+        <h3>🌸 কেন আমাদের বাল্ব সেরা?</h3>
+        <ul class="feature-list">
+            <li><i class="fas fa-check-circle"></i> ১০টি ভিন্ন কালারের প্রিমিয়াম বাল্ব</li>
+            <li><i class="fas fa-check-circle"></i> ৯৯% পর্যন্ত গজানোর নিশ্চয়তা</li>
+            <li><i class="fas fa-check-circle"></i> সরাসরি গদখালী ফুলের বাগান থেকে সংগৃহীত</li>
+            <li><i class="fas fa-check-circle"></i> নতুনদের জন্য খুব সহজে রোপণযোগ্য</li>
+            <li><i class="fas fa-check-circle"></i> মাত্র ৬০-৭০ দিনের মধ্যেই ফুল আসবে</li>
+        </ul>
+    </section>
+
+    <div class="trust-badges">
+        <div class="badge-item"><i class="fas fa-certificate"></i>৭ দিন রিপ্লেসমেন্ট গ্যারান্টি</div>
+        <div class="badge-item"><i class="fas fa-seedling"></i>৯৯% গজানোর নিশ্চয়তা</div>
+        <div class="badge-item"><i class="fas fa-truck-loading"></i>ক্ষতিগ্রস্ত হলে বদলযোগ্য</div>
+        <div class="badge-item"><i class="fas fa-users"></i>৫০০০+ হ্যাপি কাস্টমার</div>
+    </div>
+
+    <section class="delivery-box">
+        <div class="delivery-item">🚚 সারা বাংলাদেশে হোম ডেলিভারি</div>
+        <div class="delivery-item">⏱ ২-৩ দিনের মধ্যে ডেলিভারি</div>
+        <div class="delivery-item">💵 ক্যাশ অন ডেলিভারি সুবিধা</div>
+        <div class="delivery-item">📦 ডেলিভারি চার্জ ১২০ টাকা</div>
+    </section>
+
+    <div class="order-box" id="orderForm">
+        <h3 style="text-align:center; margin-bottom:15px; color: var(--secondary);">অর্ডার ফর্মটি পূরণ করুন</h3>
+        <form id="customerOrder">
+            <input type="text" id="name" class="form-control" placeholder="আপনার নাম" required>
+            <input type="tel" id="phone" class="form-control" placeholder="মোবাইল নম্বর" pattern="01[3-9][0-9]{8}" required>
+            <input type="text" id="address" class="form-control" placeholder="সম্পূর্ণ ঠিকানা" required>
+            <select id="product" class="form-control">
+                <option value="৩৫ পিস - ৮৯৯৳">মহা ধামাকা কম্বো (৩৫ পিস) - ৮৯৯৳</option>
+                <option value="১৫ পিস - ৪৯৯৳">স্মার্ট কম্বো (১৫ পিস) - ৪৯৯৳</option>
+            </select>
+            <button type="submit" class="submit-btn">অর্ডার কনফার্ম করুন</button>
+        </form>
+    </div>
+
+    <section class="guide-section">
+        <h3 style="color: var(--secondary); margin-bottom: 15px;">🌱 কীভাবে লাগাবেন?</h3>
+        <div class="guide-step"><div class="step-num">1</div><p>২-৩ ইঞ্চি গভীরে মাটিতে বাল্ব বসান</p></div>
+        <div class="guide-step"><div class="step-num">2</div><p>রোদযুক্ত জায়গা নির্বাচন করুন</p></div>
+        <div class="guide-step"><div class="step-num">3</div><p>সপ্তাহে ২-৩ বার পানি দিন</p></div>
+        <div class="guide-step"><div class="step-num">4</div><p>৬০ দিনের মধ্যে ফুল আসা শুরু হবে</p></div>
+    </section>
+
+    <section class="reviews-section">
+        <h3 style="margin-bottom: 15px; border-left: 4px solid var(--primary); padding-left: 10px;">কাস্টমার রিভিউ (Real Reviews)</h3>
+        
+        <div class="review-card">
+            <div style="font-weight:700;">কামরুল হাসান, ঢাকা</div>
+            <div style="color:var(--yellow); font-size:12px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <p style="font-size:14px;">খুবই ভালো মানের বাল্ব। প্যাকেজিং দেখে মন ভরে গেছে।</p>
+            <img src="https://i.ibb.co.com/Xx1Pp9Tv/IMG-20260312-022143.webp" class="review-img" alt="review">
+        </div>
+
+        <div class="review-card">
+            <div style="font-weight:700;">আফরোজা সুলতানা, সিলেট</div>
+            <div style="color:var(--yellow); font-size:12px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <p style="font-size:14px;">সবগুলো বাল্ব থেকে চারা গজিয়েছে। ৯৯% কাজ করেছে।</p>
+        </div>
+
+        <div class="review-card">
+            <div style="font-weight:700;">শহিদুল ইসলাম, রাজশাহী</div>
+            <div style="color:var(--yellow); font-size:12px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <p style="font-size:14px;">অর্ডার করার ২ দিনের মধ্যেই হাতে পেয়েছি। খুব দ্রুত সার্ভিস।</p>
+            <img src="https://i.ibb.co.com/Q3v91wDf/IMG-20260312-022043.webp" class="review-img" alt="review">
+        </div>
+
+        <div class="review-card">
+            <div style="font-weight:700;">নাজমুন নাহার, খুলনা</div>
+            <div style="color:var(--yellow); font-size:12px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <p style="font-size:14px;">বাল্বগুলো সাইজে বেশ বড়। আশা করছি ভালো ফুল পাবো।</p>
+        </div>
+
+        <div class="review-card">
+            <div style="font-weight:700;">তানভীর আহমেদ, চট্টগ্রাম</div>
+            <div style="color:var(--yellow); font-size:12px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <p style="font-size:14px;">ক্যাশ অন ডেলিভারিতে নিলাম। বিশ্বাসযোগ্য প্রতিষ্ঠান।</p>
+            <img src="https://i.ibb.co.com/BFBHsBF/IMG-20260312-022120.webp" class="review-img" alt="review">
+        </div>
+
+        <div class="review-card">
+            <div style="font-weight:700;">মৌমিতা পাল, বরিশাল</div>
+            <div style="color:var(--yellow); font-size:12px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <p style="font-size:14px;">গদখালীর বাল্ব মানেই সেরা। ধন্যবাদ মাহমুদ ফ্লাওয়ার ট্রেডার্সকে।</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>⭐ ৫০০০+ সন্তুষ্ট গ্রাহক</p>
+        <p>⭐ ২০১৮ সাল থেকে ফুলের ব্যবসা</p>
+        <p>⭐ গদখালী ফুল চাষিদের সাথে সরাসরি কাজ</p>
+        <br>
+        <p><strong>অফিস:</strong> ফুলমোড়, গদখালী, যশোর।</p>
+        <p>WhatsApp: 01304-688531</p>
+    </footer>
+</div>
+
+<div id="fake-order"></div>
+
+<div class="footer-cta">
+    <a href="#orderForm" class="footer-btn">অর্ডার করতে চাই</a>
+    <a href="https://wa.me/8801304688531" class="wa-btn"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+</div>
+
+<script>
+    // Slider Logic
+    function startSlider(sliderId) {
+        const slider = document.getElementById(sliderId);
+        setInterval(() => {
+            if (slider.scrollLeft + slider.offsetWidth >= slider.scrollWidth) {
+                slider.scrollTo({ left: 0, behavior: 'smooth' });
+            } else {
+                slider.scrollBy({ left: 200, behavior: 'smooth' });
+            }
+        }, 3000);
+    }
+    startSlider('productSlider');
+
+    // Fake Order Logic
+    const names = ["আব্দুর রহমান", "সোহেল রানা", "মরিয়ম বেগম", "আরিফুল ইসলাম", "তানিয়া আক্তার", "নুরুল হক"];
+    const locations = ["ঢাকা", "চট্টগ্রাম", "সিলেট", "রাজশাহী", "খুলনা", "বরিশাল"];
+    const fakeOrder = document.getElementById('fake-order');
+
+    function showFakeOrder() {
+        const name = names[Math.floor(Math.random() * names.length)];
+        const loc = locations[Math.floor(Math.random() * locations.length)];
+        fakeOrder.innerHTML = `✅ ${name}, ${loc} থেকে ২ মিনিট আগে অর্ডার করেছেন`;
+        fakeOrder.style.display = 'block';
+        setTimeout(() => { fakeOrder.style.display = 'none'; }, 5000);
+    }
+    setInterval(showFakeOrder, 25000);
+
+    // Form Handle
+    document.getElementById('customerOrder').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('name').value;
+        const phone = document.getElementById('phone').value;
+        const address = document.getElementById('address').value;
+        const product = document.getElementById('product').value;
+        const message = `Hello,\nআমি ${name}।\nগ্লাডিওলাস ফুলের বাল্ব অর্ডার করছি।\n\n📦 প্যাকেজ: ${product}\n📞 ফোন: ${phone}\n📍 ঠিকানা: ${address}`;
+        window.location.href = `https://wa.me/8801304688531?text=${encodeURIComponent(message)}`;
+    });
+</script>
+
+</body>
+</html>
